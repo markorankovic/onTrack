@@ -33,6 +33,8 @@ namespace onTrack
         // Reinforcement
         [JsonInclude]
         public string reinforcement;
+        [JsonInclude]
+        public int? minWordCount;
         // Audio
         [JsonInclude]
         public string alarmName;
@@ -275,6 +277,7 @@ namespace onTrack
             Settings settings = new Settings();
             settings.Duration = onTrack.Main.Duration;
             settings.reinforcement = onTrack.Main.GetReinforcement().GetType().Name;
+            settings.minWordCount = onTrack.Main.MinWordCount;
             settings.alarmName = onTrack.Main.GetAlarmName();
             settings.afkModeEnabled = onTrack.Main.AFKMode;
             settings.autoPausePlayEnabled = onTrack.Main.AutoPausePlay;
@@ -321,6 +324,7 @@ namespace onTrack
                 onTrack.Main.AutoPausePlay = appStore.settings.autoPausePlayEnabled;
                 onTrack.Main.AutoFocus = appStore.settings.autoFocusEnabled;
                 onTrack.Main.AutoPauseKey = appStore.settings.autoPauseKey;
+                onTrack.Main.MinWordCount = appStore.settings.minWordCount != null ? (int) appStore.settings.minWordCount : onTrack.Main.MinWordCount;
                 onTrack.Main.SetReinforcement(appStore.settings.reinforcement);
                 onTrack.Main.SetAlarmName(appStore.settings.alarmName);
                 if (appStore.settings.autoFocusClickLocation != null)

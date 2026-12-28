@@ -27,7 +27,8 @@ namespace onTrack.Views
             InitializeComponent();
 
             var reinforcementRadioButtons = LogicalTreeHelper.GetChildren(reinforcements).OfType<RadioButton>();
-            timeToRespondTextBox.Text = "" + Main.TimeToRespond; 
+            timeToRespondTextBox.Text = "" + Main.TimeToRespond;
+            minWordCountTextBox.Text = "" + Main.MinWordCount;
             foreach (var rb in reinforcementRadioButtons)
             {
                 if (("onTrack.Reinforcements." + rb.Name).Equals(Main.GetReinforcement().GetType().ToString()))
@@ -64,6 +65,21 @@ namespace onTrack.Views
             {
                 Trace.WriteLine("Error parsing time to respond value: " + err.Message);
                 timeToRespondTextBox.Text = Main.TimeToRespond + "";
+            }
+        }
+
+        private void MinWordCountTextBox_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            int? parseResult = null;
+            try
+            {
+                parseResult = minWordCountTextBox.Text == "" ? null : int.Parse(minWordCountTextBox.Text);
+                Main.MinWordCount = parseResult ?? Main.MinWordCount;
+            }
+            catch (Exception err)
+            {
+                Trace.WriteLine("Error parsing minimum word count value: " + err.Message);
+                minWordCountTextBox.Text = Main.MinWordCount + "";
             }
         }
     }

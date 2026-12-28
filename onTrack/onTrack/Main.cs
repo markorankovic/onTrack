@@ -27,7 +27,7 @@ namespace onTrack
         public static double Duration = 30;
         public static int Counted = 0;
         public static int Remaining { get { return (int)(Duration - Counted); }  }
-
+        public static int MinWordCount = 1;
         public static string CurrentObjective = "Your Objective";
 
         public static bool SoundPlaying = false;
