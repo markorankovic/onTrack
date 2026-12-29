@@ -286,7 +286,8 @@ namespace onTrack.Reinforcements
             if (toastArgs.UserInput["tbReply"] != null)
             {
                 var response = toastArgs.UserInput["tbReply"].ToString();
-                if (response == null || response.Length == 0) return false;
+                var words = response?.Split(" ", StringSplitOptions.RemoveEmptyEntries);
+                if (response == null || words?.Length < Main.MinWordCount) return false;
                 previousResponse = response;
                 return true;
             }
